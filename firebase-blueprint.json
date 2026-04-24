@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Restaurant Order",
+      "description": "Details of a customer order",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "tableNumber": { "type": "string" },
+        "type": { "enum": ["dine-in", "takeaway"] },
+        "status": { "enum": ["pending", "preparing", "ready", "served"] },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "type", "status", "total", "items", "createdAt"]
+    },
+    "MenuItem": {
+      "title": "Menu Item",
+      "description": "An item on the restaurant menu",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "available": { "type": "boolean" },
+        "sizes": { "type": "object" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["name", "price", "category", "available"]
+    },
+    "Settings": {
+      "title": "Cafe Settings",
+      "description": "Global settings for the cafe",
+      "type": "object",
+      "properties": {
+        "isOpen": { "type": "boolean" },
+        "adminPin": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "hours": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders"
+    },
+    "menu/{itemId}": {
+      "schema": "MenuItem",
+      "description": "Menu items"
+    },
+    "settings/global": {
+      "schema": "Settings",
+      "description": "Global cafe settings"
+    }
+  }
+}
